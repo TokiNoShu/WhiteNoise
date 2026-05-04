@@ -1,0 +1,62 @@
+﻿<Window x:Class="WhiteNoise.View.Windows.UserEditDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:local="clr-namespace:WhiteNoise.View.Windows"
+        mc:Ignorable="d"
+        Title="Пользователь" Height="550" Width="450"
+        Background="#2c2c2c"
+        ResizeMode="NoResize">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}" 
+                   FontSize="20" FontWeight="Bold" Foreground="#D4AF37" Margin="0,0,0,20"/>
+
+        <TextBox Grid.Row="1" x:Name="LoginBox" 
+                 materialDesign:HintAssist.Hint="Логин" Foreground="White"
+                 Style="{StaticResource MaterialDesignFloatingHintTextBox}"
+                 Margin="0,0,0,15"/>
+
+        <TextBox Grid.Row="2" x:Name="EmailBox" Foreground="White"
+                 materialDesign:HintAssist.Hint="Email"
+                 Style="{StaticResource MaterialDesignFloatingHintTextBox}"
+                 Margin="0,0,0,15"/>
+
+        <TextBox Grid.Row="3" x:Name="PhoneBox" Foreground="White"
+                 materialDesign:HintAssist.Hint="Телефон"
+                 Style="{StaticResource MaterialDesignFloatingHintTextBox}"
+                 Margin="0,0,0,15"/>
+
+        <PasswordBox Grid.Row="4" x:Name="UserPasswordBox" Foreground="White"
+                     materialDesign:HintAssist.Hint="Пароль"
+                     Style="{StaticResource MaterialDesignFloatingHintPasswordBox}"
+                     Margin="0,0,0,15"/>
+
+        <ComboBox Grid.Row="5" x:Name="RoleCombo" Foreground="White"
+                  materialDesign:HintAssist.Hint="Роль"
+                  SelectedIndex="0"
+                  Margin="0,0,0,20">
+            <ComboBoxItem Content="Customer" />
+            <ComboBoxItem Content="Admin" />
+        </ComboBox>
+        
+        <StackPanel Grid.Row="7" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="OK" Width="80" Margin="0,0,10,0" Click="OkButton_Click"
+                    Style="{StaticResource MaterialDesignFlatButton}" Foreground="#D4AF37"/>
+            <Button Content="Отмена" Width="80" Click="CancelButton_Click"
+                    Style="{StaticResource MaterialDesignFlatButton}" Foreground="#D4AF37"/>
+        </StackPanel>
+    </Grid>
+</Window>

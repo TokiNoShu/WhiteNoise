@@ -1,0 +1,116 @@
+﻿<Page x:Class="WhiteNoise.View.Pages.OrdersPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      xmlns:local="clr-namespace:WhiteNoise.View.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="OrdersPage">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="Мои заказы"
+                   Foreground="#d4af37"
+                   FontSize="28"
+                   FontWeight="Bold"
+                   FontFamily="/fonts/#montserrat"
+                   Margin="0 0 0 20"/>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <ItemsControl ItemsSource="{Binding Orders}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Expander Margin="0 0 0 10"
+                                  BorderBrush="#b87333"
+                                  BorderThickness="1"
+                                  Background="#3a3a3a">
+                            <Expander.Header>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0"
+                                                Orientation="Horizontal"
+                                                Margin="10">
+                                        <TextBlock Text="Заказ №" Foreground="#D4AF37" FontWeight="Bold" FontFamily="/fonts/#montserrat"/>
+                                        <TextBlock Text="{Binding OrderId}" Foreground="#D4AF37" FontWeight="Bold" FontFamily="/fonts/#montserrat" Margin="5,0,0,0" />
+                                        <TextBlock Text=" от " Foreground="#999999" Margin="10,0,0,0" FontWeight="Bold" FontFamily="/fonts/#montserrat"/>
+                                        <TextBlock Text="{Binding OrderDate, StringFormat=dd.MM.yyyy}" Foreground="#CCCCCC" FontWeight="Bold" FontFamily="/fonts/#montserrat"/>
+                                        <TextBlock Text=" - " Foreground="#999999" Margin="10,0,0,0" FontWeight="Bold" FontFamily="/fonts/#montserrat"/>
+                                        <TextBlock Text="{Binding Status}" Foreground="#D4AF37" FontWeight="Bold" FontFamily="/fonts/#montserrat"/>
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="1"
+                                               Text="{Binding TotalAmount, StringFormat={}{0:N2}}"
+                                               Foreground="#d4af37"
+                                               FontWeight="Bold" FontFamily="/fonts/#montserrat"
+                                               Margin="10 0 20 0"
+                                               VerticalAlignment="Center"/>
+                                </Grid>
+                            </Expander.Header>
+                            <Border Background="#2d2d2d" 
+                                    Padding="10" 
+                                    CornerRadius="10"
+                                    BorderThickness="1"
+                                    BorderBrush="#b87333">
+                                <StackPanel>
+                                    <Grid Margin="0 0 0 10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Получатель: "
+                                                   Foreground="#999999"
+                                                   Grid.Column="0"
+                                                   FontWeight="Medium" FontFamily="/fonts/#inter"/>
+                                        <TextBlock Text="{Binding CustomerName}"
+                                                   Foreground="White"
+                                                   Grid.Column="1"
+                                                   Margin="10,0,0,0"
+                                                   FontWeight="Medium" FontFamily="/fonts/#inter"/>
+                                    </Grid>
+                                    <Grid Margin="0 0 0 10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Адрес: "
+                                               Foreground="#999999"
+                                               Grid.Column="0"
+                                               FontWeight="Medium" FontFamily="/fonts/#inter"/>
+                                        <TextBlock Text="{Binding ShippingAddress}"
+                                               Foreground="White"
+                                               Grid.Column="1" 
+                                               Margin="10,0,0,0"
+                                               FontWeight="Medium" FontFamily="/fonts/#inter"/>
+                                    </Grid>
+                                    <DataGrid ItemsSource="{Binding OrderItems}"
+                                              AutoGenerateColumns="False"
+                                              Background="#3a3a3a"
+                                              Foreground="White"
+                                              HeadersVisibility="Column"
+                                              BorderBrush="#b87333"
+                                              IsReadOnly="True"
+                                              RowBackground="#3a3a3a"
+                                              AlternatingRowBackground="#2d2d2d"
+                                              Margin="0 10 0 0">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="Товар" Binding="{Binding Product.Name}" Width="*" FontWeight="Medium" FontFamily="/fonts/#inter"/>
+                                            <DataGridTextColumn Header="Кол-во" Binding="{Binding Quantity}" Width="80" FontWeight="Medium" FontFamily="/fonts/#inter"/>
+                                            <DataGridTextColumn Header="Цена" Binding="{Binding PriceAtPurchase, StringFormat={}{0:N2}}" Width="100" FontWeight="Medium" FontFamily="/fonts/#inter"/>
+                                            <DataGridTextColumn Header="Сумма" Binding="{Binding Total, StringFormat={}{0:N2}}" Width="100" FontWeight="Medium" FontFamily="/fonts/#inter"/>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                </StackPanel>
+                            </Border>
+                        </Expander>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</Page>

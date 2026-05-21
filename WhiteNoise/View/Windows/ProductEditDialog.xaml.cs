@@ -232,20 +232,14 @@ namespace WhiteNoise.View.Windows
         {
             try
             {
-                string imagesFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images");
-                if (!Directory.Exists(imagesFolder))
-                    Directory.CreateDirectory(imagesFolder);
-
+                string imagesFolder = GetProjectImagesFolder();
                 string extension = Path.GetExtension(sourceFilePath);
-                byte[] imageData = File.ReadAllBytes(sourceFilePath);
                 string fileName = $"{Guid.NewGuid()}{extension}";
                 string destPath = Path.Combine(imagesFolder, fileName);
-
                 File.Copy(sourceFilePath, destPath, overwrite: false);
-                File.WriteAllBytes(destPath, imageData);
                 return Path.Combine("Images", fileName);
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 MessageBox.Show($"Ошибка копирования изображения: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                 return null;
@@ -255,6 +249,21 @@ namespace WhiteNoise.View.Windows
         {
             DialogResult = false;
             Close();
+        }
+        private string GetProjectImagesFolder()
+        {
+            var directory = new DirectoryInfo(AppDomain.CurrentDomain.BaseDirectory);
+            while (directory != null && !directory.GetFiles("*.csproj").Any())
+            {
+                directory = directory.Parent;
+            }
+            if (directory == null)
+                throw new Exception("Не удалось найти корень проекта.");
+
+            string imagesFolder = Path.Combine(directory.FullName, "Images");
+            if (!Directory.Exists(imagesFolder))
+                Directory.CreateDirectory(imagesFolder);
+            return imagesFolder;
         }
         private void CategoryCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {

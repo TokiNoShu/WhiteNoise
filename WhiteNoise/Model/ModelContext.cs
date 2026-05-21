@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using System.IO;
 
 namespace WhiteNoise.Model
 {
@@ -22,7 +23,23 @@ namespace WhiteNoise.Model
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseSqlite("Data Source=music_shop.db");
+            if (!optionsBuilder.IsConfigured)
+            {
+                string projectDir = GetProjectDirectory();
+                string dbPath = Path.Combine(projectDir, "music_shop.db");
+                optionsBuilder.UseSqlite($"Data Source={dbPath}");
+            }
+        }
+        private string GetProjectDirectory()
+        {
+            var directory = new DirectoryInfo(AppDomain.CurrentDomain.BaseDirectory);
+            while (directory != null && !directory.GetFiles("*.csproj").Any())
+            {
+                directory = directory.Parent;
+            }
+            if (directory == null)
+                throw new System.Exception("Не удалось найти корень проекта (файл .csproj).");
+            return directory.FullName;
         }
     }
 }

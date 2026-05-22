@@ -1,20 +1,23 @@
-﻿using System.Globalization;
+﻿using System;
+using System.Globalization;
 using System.IO;
 using System.Windows.Data;
 using System.Windows.Media.Imaging;
+using WhiteNoise.Core;
 
 namespace WhiteNoise.Converters
 {
-    class ImagePathConverter : IValueConverter
+    public class ImagePathConverter : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            if (value is string path && !string.IsNullOrWhiteSpace(path))
+            if (value is string relativePath && !string.IsNullOrWhiteSpace(relativePath))
             {
-                string fullPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, path);
-                if (File.Exists(fullPath))
+                try
                 {
-                    try
+                    string projectDir = ProjectHelper.GetProjectDirectory();
+                    string fullPath = Path.Combine(projectDir, relativePath);
+                    if (File.Exists(fullPath))
                     {
                         var bitmap = new BitmapImage();
                         bitmap.BeginInit();
@@ -23,14 +26,15 @@ namespace WhiteNoise.Converters
                         bitmap.EndInit();
                         return bitmap;
                     }
-                    catch
-                    {
-                        return null;
-                    }
+                }
+                catch (Exception ex)
+                {
+                    System.Diagnostics.Debug.WriteLine($"Ошибка загрузки изображения: {ex.Message}");
                 }
             }
             return null;
         }
+
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
         {
             throw new NotImplementedException();

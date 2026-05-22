@@ -4,6 +4,7 @@ using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media.Imaging;
+using WhiteNoise.Core;
 using WhiteNoise.Model;
 
 namespace WhiteNoise.View.Windows
@@ -56,7 +57,7 @@ namespace WhiteNoise.View.Windows
             if (!string.IsNullOrEmpty(_editingProduct.ImagePath))
             {
                 ImagePathBox.Text = _editingProduct.ImagePath;
-                string fullPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, _editingProduct.ImagePath);
+                string fullPath = ProjectHelper.GetFullImagePath(_editingProduct.ImagePath);
                 if (File.Exists(fullPath))
                 {
                     PreviewImage.Source = new BitmapImage(new Uri(fullPath));
@@ -232,7 +233,11 @@ namespace WhiteNoise.View.Windows
         {
             try
             {
-                string imagesFolder = GetProjectImagesFolder();
+                string projectDir = ProjectHelper.GetProjectDirectory();
+                string imagesFolder = Path.Combine(projectDir, "Images");
+                if (!Directory.Exists(imagesFolder))
+                    Directory.CreateDirectory(imagesFolder);
+
                 string extension = Path.GetExtension(sourceFilePath);
                 string fileName = $"{Guid.NewGuid()}{extension}";
                 string destPath = Path.Combine(imagesFolder, fileName);

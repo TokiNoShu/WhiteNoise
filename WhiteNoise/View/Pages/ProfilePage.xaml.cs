@@ -5,6 +5,7 @@ using System.Windows.Controls;
 using WhiteNoise.Core;
 using WhiteNoise.Model;
 using WhiteNoise.View.Windows;
+using static QRCoder.PayloadGenerator;
 
 namespace WhiteNoise.View.Pages
 {
@@ -215,7 +216,7 @@ namespace WhiteNoise.View.Pages
         {
             string mail = MailTb.Text.Trim();
             string pattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
-            if (string.IsNullOrWhiteSpace(PhoneTb.Text))
+            if (string.IsNullOrWhiteSpace(MailTb.Text))
             {
                 MessageBox.Show("Введите электронную почту", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
@@ -228,15 +229,15 @@ namespace WhiteNoise.View.Pages
             using (ModelContext db = new())
             {
                 var user = db.Users.Find(Session.CurrentUser.UserId);
-                bool phoneExists = db.Users.Any(u => u.UserId != user.UserId && u.Email == mail);
-                if (phoneExists)
+                bool mailExists = db.Users.Any(u => u.UserId != user.UserId && u.Email == mail);
+                if (mailExists)
                 {
                     MessageBox.Show("Эта электронная почта уже используется другим пользователем", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
                 user.Email = mail;
                 db.SaveChanges();
-                MessageBox.Show("Телефон успешно изменён", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("Электронная почта успешно изменена", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             ChangeData();
         }

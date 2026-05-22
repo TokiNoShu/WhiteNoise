@@ -1,7 +1,9 @@
-﻿using System.Windows;
+﻿using System.Text.RegularExpressions;
+using System.Windows;
 using System.Windows.Controls;
 using WhiteNoise.Core;
 using WhiteNoise.Model;
+using static QRCoder.PayloadGenerator;
 
 namespace WhiteNoise.View.Pages
 {
@@ -42,6 +44,18 @@ namespace WhiteNoise.View.Pages
                     if (exists)
                     {
                         MessageBox.Show("Пользователь с таким логином уже существует");
+                        return;
+                    }
+                    string mail = TbMail.Text.Trim();
+                    string pattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
+                    if (string.IsNullOrWhiteSpace(TbMail.Text))
+                    {
+                        MessageBox.Show("Введите электронную почту", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                        return;
+                    }
+                    else if (!Regex.IsMatch(mail, pattern))
+                    {
+                        MessageBox.Show("Введите корректную электронную почту", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     bool mailExists = _db.Users.Any(u => u.Email.ToLower() == TbMail.Text.ToLower());

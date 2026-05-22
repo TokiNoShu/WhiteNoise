@@ -20,7 +20,8 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         <Grid Grid.Row="0"
-              Background="#2c2c2c">
+              Background="#2c2c2c"
+              MouseLeftButtonDown="AppBar_MouseLeftButtonDown">
             <StackPanel Orientation="Horizontal"
                             HorizontalAlignment="Left"
                             VerticalAlignment="Center">
